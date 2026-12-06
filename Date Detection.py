@@ -99,6 +99,9 @@ def scan_file():
     except UnicodeDecodeError:
         print(f"Error: '{filename}' is not a readable text file.")
         return
+    except OSError:
+        print(f"Error: cannot open '{filename}'.")
+        return
     if not any(line.strip() for line in lines):
         print(f"The file '{filename}' is empty.")
         return
