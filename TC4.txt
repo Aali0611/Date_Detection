@@ -1,0 +1,9 @@
+Team meeting on 15/08/2026 at 10 AM.
+Project submission: 20-12-2026.
+Ravi was born on 31/04/1998, as per the form.
+Invoice 12345678 was issued on 07/09/2025.
+Date 12/05-2025 uses mixed separators.
+Certificate issued 45/06/2024 and 15/13/2025.
+Old record 12/05/0999 and far 01/01/3000.
+No date on this line.
+Warranty 01/01/2020 until 31/12/2029.
