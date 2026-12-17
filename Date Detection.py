@@ -14,6 +14,7 @@ def is_leap_year(year):
 
 def days_in_month(month, year):
     """Return the number of days in the given month of the given year."""
+    #for the month of february, if it is a leap year, return 29 days
     if month == 2 and is_leap_year(year):
         return 29
     return DAYS_IN_MONTH[month - 1]
@@ -21,16 +22,20 @@ def days_in_month(month, year):
 
 def validate_date(day, month, year):
     """Check a date. Return (True, '') or (False, reason for rejection)."""
+    # Check 1: year must be 1000-2999
     if not MIN_YEAR <= year <= MAX_YEAR:
         return False, f"year {year} outside {MIN_YEAR}-{MAX_YEAR}"
+    # Check 2: month must be 1-12 (before check 4, or the list lookup crashes)
     if not 1 <= month <= 12:
         return False, f"month {month:02d} outside 01-12"
+    # Check 3: day must be 1-31 (clear message for days like 45)
     if not 1 <= day <= 31:
         return False, f"day {day:02d} outside 01-31"
+    # Check 4: real number of days in this month (handles Feb 29)
     limit = days_in_month(month, year)
     if day > limit:
         return False, f"month {month:02d} of {year} has only {limit} days"
-    return True, ""
+    return True, ""   # all checks passed -> valid
 
 
 def find_dates(lines):
