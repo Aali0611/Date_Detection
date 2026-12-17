@@ -1,8 +1,5 @@
 import re
 
-# Groups: 1 = day, 2 = separator, 3 = month, 4 = year.
-# \2 forces the same separator twice, so 12/05-2025 is not matched.
-# The look-around checks stop a match inside a longer run of digits.
 DATE_PATTERN = re.compile(r"(?<!\d)(\d{1,2})([/-])(\d{1,2})\2(\d{4})(?!\d)")
 
 MIN_YEAR = 1000
